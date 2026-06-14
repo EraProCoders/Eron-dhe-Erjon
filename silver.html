@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kukirin - Skuterat Elektrikë Më të Mirë</title>
+    <style>
+        /* Stilimi i Përgjithshëm */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0b0c10;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Navigimi (Menuja) */
+        header {
+            background-color: #1f2833;
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            color: #ff7a00;
+            font-size: 26px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: #c5c6c7;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ff7a00;
+        }
+
+        /* Seksioni Kryesor (Hero) - Pamja Profesionale me Galeri */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.pexels.com/photos/3671151/pexels-photo-3671151.jpeg?auto=compress&cs=tinysrgb&w=1920&q=80') no-repeat center center/cover;
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero-gallery {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-thumb {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid #ff7a00;
+            box-shadow: 0 4px 15px rgba(255, 122, 0, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 15px;
+            font-weight: 800;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .btn {
+            background-color: #ff7a00;
+            color: #fff;
+            padding: 14px 35px;
+            text-decoration: none;
+            font-size: 18px;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 122, 0, 0.4);
+            transition: 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            background-color: #e06c00;
+            transform: translateY(-3px);
+        }
+
+        /* Seksioni i Produkteve */
+        .products-section {
+            padding: 60px 10%;
+            background-color: #11141a;
+            text-align: center;
+        }
+
+        .products-section h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .products-section h2::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: #ff7a00;
+            display: block;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: #1f2833;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+            border: 1px solid #2f3b4c;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(255,122,0,0.2);
+            border-color: #ff7a00;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 2px solid #2f3b4c;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-info h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: #ff7a00;
+        }
+
+        .specs {
+            font-size: 14px;
+            color: #c5c6c7;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .specs p {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .price {
+            font-size: 26px;
+            color: #2ecc71;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .btn-buy {
+            display: inline-block;
+            background-color: #ff7a00;
+            color: #fff;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+            width: 100%;
+            text-transform: uppercase;
+        }
+
+        .btn-buy:hover {
+            background-color: #2ecc71;
+        }
+
+        /* Tabela e Specifikimeve dhe Rreth Nesh */
+        .info-container {
+            padding: 60px 10%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            background-color: #0b0c10;
+        }
+
+        .about-box h3, .specs-box h3 {
+            font-size: 24px;
+            color: #ff7a00;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .about-box p {
+            color: #c5c6c7;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            color: #c5c6c7;
+        }
+
+        .specs-table th, .specs-table td {
+            padding: 12px;
+            border: 1px solid #2f3b4c;
+            text-align: left;
+        }
+
+        .specs-table th {
+            background-color: #1f2833;
+            color: #ff7a00;
+        }
+
+        .specs-table tr:nth-child(even) {
+            background-color: #11141a;
+        }
+
+        /* Forma e Kontaktit */
+        .contact-section {
+            padding: 60px 10%;
+            background-color: #1f2833;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            color: #ff7a00;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .contact-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #2f3b4c;
+            background-color: #0b0c10;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: 2px solid #ff7a00;
+        }
+
+        .contact-form button {
+            background-color: #ff7a00;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .contact-form button:hover {
+            background-color: #2ecc71;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0b0c10;
+            color: #777;
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #1f2833;
+            font-size: 14px;
+        }
+
+        /* Modal-i (Formulari i fshehur i blerjes) */
+        .modal-overlay {
+            display: none; 
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        
+        .modal-box {
+            background: #1f2833;
+            padding: 35px;
+            border-radius: 15px;
+            max-width: 450px;
+            width: 100%;
+            border: 2px solid #ff7a00;
+            box-shadow: 0 0 25px rgba(255,122,0,0.4);
+        }
+
+        .modal-box h3 {
+            color: #ff7a00;
+            margin-bottom: 15px;
+        }
+
+        .modal-box input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #2f3b4c;
+            background: #0b0c10;
+            color: white;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-actions button {
+            flex: 1;
+            padding: 12px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-confirm { background: #2ecc71; color: white; }
+        .btn-close { background: #e74c3c; color: white; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Kukirin</div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#modelet">Modelet</a></li>
+                <li><a href="#rreth-nesh">Rreth Nesh</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-gallery">
+            <img class="hero-thumb" src="https://images.pexels.com/photos/163016/scooter-moped-retro-vintage-163016.jpeg?auto=compress&cs=tinysrgb&w=400&q=80" alt="Detaj 1">
+            <img class="hero-thumb" src="https://images.pexels.com/photos/5693155/pexels-photo-5693155.jpeg?auto=compress&cs=tinysrgb&w=400&q=80" alt="Detaj 2">
+            <img class="hero-thumb" src="https://images.pexels.com/photos/6324278/pexels-photo-6324278.jpeg?auto=compress&cs=tinysrgb&w=400&q=80" alt="Detaj 3">
+        </div>
+        <h1>Zbuloni Fuqinë e Kukirin</h1>
+        <p>Udhëtoni me shpejtësi, stil dhe siguri maksimale nëpër qytet me modelet tona më të reja elektrikë.</p>
+        <a href="#modelet" class="btn">Shiko Modelet</a>
+    </section>
+
+    <section class="products-section" id="modelet">
+        <h2>Modelet tona më të shitura</h2>
+        
+        <div class="product-container">
+            
+            <div class="product-card">
+                <img src="https://images.pexels.com/photos/4500552/pexels-photo-4500552.jpeg?auto=compress&cs=tinysrgb&w=600&q=80" alt="Kukirin G4 Max">
+                <div class="product-info">
+                    <h3>G4 Max</h3>
+                    <div class="specs">
+                        <p>🔋 <b>Bateria:</b> deri në 45 km distancë</p>
+                        <p>⚡ <b>Shpejtësia Max:</b> 100 km/h</p>
+                        <p>⏱️ <b>Koha e karikimit:</b> 4-5 orë</p>
+                    </div>
+                    <div class="price">1700 €</div>
+                    <a href="#" class="btn-buy" onclick="openOrderModal('G4 Max')">Blej Tani</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.pexels.com/photos/5438515/pexels-photo-5438515.jpeg?auto=compress&cs=tinysrgb&w=600&q=80" alt="Kukirin G2">
+                <div class="product-info">
+                    <h3>G2</h3>
+                    <div class="specs">
+                        <p>🔋 <b>Bateria:</b> deri në 60 km distancë</p>
+                        <p>⚡ <b>Shpejtësia Max:</b> 55 km/h</p>
+                        <p>⏱️ <b>Koha e karikimit:</b> 6 orë</p>
+                    </div>
+                    <div class="price">600 €</div>
+                    <a href="#" class="btn-buy" onclick="openOrderModal('G2')">Blej Tani</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1601050690597-df056fb4ce78?auto=format&fit=crop&w=600&q=80" alt="Kukirin G2 Pro">
+                <div class="product-info">
+                    <h3>G2 Pro</h3>
+                    <div class="specs">
+                        <p>🔋 <b>Bateria:</b> deri në 80 km distancë</p>
+                        <p>⚡ <b>Shpejtësia Max:</b> 70 km/h</p>
+                        <p>⏱️ <b>Koha e karikimit:</b> 8 orë</p>
+                    </div>
+                    <div class="price">899 €</div>
+                    <a href="#" class="btn-buy" onclick="openOrderModal('G2 Pro')">Blej Tani</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.pexels.com/photos/3951884/pexels-photo-3951884.jpeg?auto=compress&cs=tinysrgb&w=600&q=80" alt="Kukirin G3">
+                <div class="product-info">
+                    <h3>G3 Professional</h3>
+                    <div class="specs">
+                        <p>🔋 <b>Bateria:</b> deri në 70 km distancë</p>
+                        <p>⚡ <b>Shpejtësia Max:</b> 65 km/h</p>
+                        <p>⏱️ <b>Koha e karikimit:</b> 7 orë</p>
+                    </div>
+                    <div class="price">1050 €</div>
+                    <a href="#" class="btn-buy" onclick="openOrderModal('G3 Professional')">Blej Tani</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="info-container" id="rreth-nesh">
+        <div class="about-box">
+            <h3>Rreth Kukirin</h3>
+            <p>Ne jemi ofruesi lider i skuterave elektrikë me performancë të lartë në treg. Modelet tona kombinojnë bateritë jetëgjata me motorët e fuqishëm për t'ju ofruar eksperiencën më të mirë të udhëtimit urban pa ndotje.</p>
+        </div>
+        <div class="specs-box">
+            <h3>Specifikimet Teknike</h3>
+            <table class="specs-table">
+                <thead>
+                    <tr>
+                        <th>Modeli</th>
+                        <th>Shpejtësia</th>
+                        <th>Distanca</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>G4 Max</td>
+                        <td>100 km/h</td>
+                        <td>45 km</td>
+                    </tr>
+                    <tr>
+                        <td>G2 Pro</td>
+                        <td>70 km/h</td>
+                        <td>80 km</td>
+                    </tr>
+                    <tr>
+                        <td>G2</td>
+                        <td>55 km/h</td>
+                        <td>60 km</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <section class="contact-section" id="kontakt">
+        <h2>Na Kontaktoni</h2>
+        <form class="contact-form" onsubmit="alert('Mesazhi u dërgua me sukses!'); event.preventDefault();">
+            <input type="text" placeholder="Emri Juaj" required>
+            <input type="email" placeholder="Email Adresa" required>
+            <textarea rows="5" placeholder="Mesazhi juaj ose pyetje rreth modeleve..." required></textarea>
+            <button type="submit">Dërgo Mesazh</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 VoltRide - Kukirin Albania. Të gjitha të drejtat të rezervuara.</p>
+    </footer>
+
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-box">
+            <h3>Formulari i Porosisë</h3>
+            <p id="modalProductTitle" style="color: #c5c6c7; margin-bottom: 15px;">Produkti: </p>
+            
+            <form onsubmit="submitOrder(event)">
+                <input type="text" id="fullName" placeholder="Emri Mbiemri" required>
+                <input type="tel" id="phoneNum" placeholder="Numri i Telefonit" required>
+                <input type="email" id="emailAddr" placeholder="Email" required>
+                <input type="text" id="neighborhood" placeholder="Qyteti / Lagjja" required>
+                
+                <div class="modal-actions">
+                    <button type="submit" class="btn-confirm">Konfirmo Porosinë</button>
+                    <button type="button" class="btn-close" onclick="closeOrderModal()">Mbyll</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openOrderModal(productName) {
+            document.getElementById('orderModal').style.display = 'flex';
+            document.getElementById('modalProductTitle').innerText = "Produkti: " + productName;
+            event.preventDefault();
+        }
+        function closeOrderModal() {
+            document.getElementById('orderModal').style.display = 'none';
+        }
+        function submitOrder(e) {
+            e.preventDefault();
+            alert("Porosia juaj u regjistrua me sukses! Do t'ju kontaktojmë së shpejti.");
+            closeOrderModal();
+        }
+    </script>
+</body>
+</html>
